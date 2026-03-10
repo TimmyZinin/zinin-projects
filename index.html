@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Все проекты — Тим Зинин / Zinin Corp</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════════════
+   Zinin Corp Design System tokens (inline, no external CSS)
+   ═══════════════════════════════════════════════════ */
+:root {
+  --zc-bg-base:     #0a0a0a;
+  --zc-bg-raised:   #111111;
+  --zc-bg-card:     #141414;
+  --zc-bg-card-alt: #141420;
+  --zc-bg-overlay:  #0d0d12;
+  --zc-bg-input:    #1a1a1a;
+  --zc-border:        #222222;
+  --zc-border-strong: #2a2a2a;
+  --zc-border-input:  #333333;
+  --zc-text-heading:   #ffffff;
+  --zc-text-primary:   #e5e5e5;
+  --zc-text-secondary: #999999;
+  --zc-text-muted:     #666666;
+  --zc-accent:         #6c5ce7;
+  --zc-accent-hover:   #7d6ff0;
+  --zc-accent-dim:     rgba(108, 92, 231, 0.15);
+  --zc-accent-glow:    rgba(108, 92, 231, 0.25);
+  --zc-accent-border:  rgba(108, 92, 231, 0.30);
+  --zc-status-green:        #10b981;
+  --zc-status-green-dim:    rgba(16, 185, 129, 0.12);
+  --zc-status-yellow:       #f59e0b;
+  --zc-status-yellow-dim:   rgba(245, 158, 11, 0.12);
+  --zc-status-red:          #ef4444;
+  --zc-status-blue:         #3b82f6;
+  --zc-status-blue-dim:     rgba(59, 130, 246, 0.12);
+  --zc-shadow-md:   0 4px 16px rgba(0, 0, 0, 0.30);
+  --zc-shadow-hover: 0 8px 28px rgba(108, 92, 231, 0.14), 0 0 0 1px rgba(108, 92, 231, 0.18);
+  --zc-font-display: 'Unbounded', sans-serif;
+  --zc-font-body:    'Onest', -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--zc-bg-base);
+  color: var(--zc-text-primary);
+  font-family: var(--zc-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--zc-accent); text-decoration: none; }
+a:hover { color: var(--zc-accent-hover); text-decoration: underline; }
+
+/* ═══ HEADER ═══ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--zc-bg-raised);
+  border-bottom: 1px solid var(--zc-border);
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-header .brand {
+  font-family: var(--zc-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--zc-text-heading);
+  letter-spacing: -0.02em;
+}
+.site-header .brand span { color: var(--zc-accent); }
+.site-header .meta {
+  font-size: 12px;
+  color: var(--zc-text-muted);
+}
+
+/* ═══ HERO ═══ */
+.hero {
+  padding: 64px 32px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-family: var(--zc-font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--zc-text-heading);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--zc-accent), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 15px;
+  color: var(--zc-text-secondary);
+  max-width: 640px;
+  margin-bottom: 40px;
+}
+
+/* ═══ STATS ROW ═══ */
+.stats-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.stat-card {
+  background: var(--zc-bg-card);
+  border: 1px solid var(--zc-border);
+  border-radius: 12px;
+  padding: 20px 28px;
+  min-width: 140px;
+  transition: box-shadow 0.2s ease;
+}
+.stat-card:hover { box-shadow: var(--zc-shadow-hover); }
+.stat-num {
+  font-family: var(--zc-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--zc-text-heading);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-num.accent { color: var(--zc-accent); }
+.stat-num.green { color: var(--zc-status-green); }
+.stat-label {
+  font-size: 11px;
+  color: var(--zc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ═══ ANALYTICS SECTION ═══ */
+.analytics-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 32px 32px;
+}
+.section-title {
+  font-family: var(--zc-font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--zc-text-heading);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 768px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card {
+  background: var(--zc-bg-card);
+  border: 1px solid var(--zc-border);
+  border-radius: 12px;
+  padding: 24px;
+}
+.chart-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zc-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+.chart-container { position: relative; height: 220px; }
+
+/* ═══ FILTERS ═══ */
+.filters-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 32px 24px;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: var(--zc-bg-input);
+  border: 1px solid var(--zc-border-input);
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: var(--zc-text-secondary);
+  cursor: pointer;
+  font-family: var(--zc-font-body);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.filter-btn:hover {
+  border-color: var(--zc-accent-border);
+  color: var(--zc-text-primary);
+}
+.filter-btn.active {
+  background: var(--zc-accent-dim);
+  border-color: var(--zc-accent-border);
+  color: var(--zc-accent-hover);
+  font-weight: 600;
+}
+
+/* ═══ PROJECTS GRID ═══ */
+.projects-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 768px) { .projects-grid { grid-template-columns: 1fr; } }
+
+.project-card {
+  background: var(--zc-bg-card);
+  border: 1px solid var(--zc-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+.project-card:hover {
+  box-shadow: var(--zc-shadow-hover);
+  border-color: var(--zc-accent-border);
+  transform: translateY(-1px);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.card-icon {
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.card-name {
+  font-family: var(--zc-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--zc-text-heading);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.card-subtitle {
+  font-size: 11px;
+  color: var(--zc-text-muted);
+  margin-top: 2px;
+}
+
+.status-badge {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.status-active {
+  background: var(--zc-status-green-dim);
+  color: var(--zc-status-green);
+}
+.status-live {
+  background: var(--zc-status-blue-dim);
+  color: var(--zc-status-blue);
+}
+.status-paused {
+  background: var(--zc-status-yellow-dim);
+  color: var(--zc-status-yellow);
+}
+.status-done {
+  background: rgba(108, 92, 231, 0.12);
+  color: var(--zc-accent);
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--zc-text-secondary);
+  line-height: 1.55;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tag {
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--zc-bg-input);
+  color: var(--zc-text-muted);
+  border: 1px solid var(--zc-border);
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--zc-border);
+}
+.card-stats {
+  display: flex;
+  gap: 14px;
+}
+.card-stat-item {
+  font-size: 11px;
+  color: var(--zc-text-muted);
+}
+.card-stat-item strong {
+  color: var(--zc-text-secondary);
+  font-weight: 600;
+}
+.card-link {
+  font-size: 11px;
+  color: var(--zc-accent);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-link:hover { color: var(--zc-accent-hover); text-decoration: none; }
+
+/* hidden projects */
+.project-card.hidden { display: none; }
+
+/* ═══ FOOTER ═══ */
+footer {
+  border-top: 1px solid var(--zc-border);
+  padding: 24px 32px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--zc-text-muted);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand">ZININ<span>.</span>CORP — Проекты</div>
+  <div class="meta">Обновлено: 11 марта 2026</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Всё, что мы <em>построили</em></h1>
+  <p>Полный каталог проектов Тима Зинина и Zinin Corp: продукты, AI-системы, клиентские решения, исследования и инфраструктура.</p>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num accent">42</div>
+      <div class="stat-label">Проектов всего</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num green">9</div>
+      <div class="stat-label">Активны в проде</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Клиентов</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">14</div>
+      <div class="stat-label">SMM-платформ</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">600+</div>
+      <div class="stat-label">Тестов</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-label">GitHub репо (pub)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="analytics-section">
+  <div class="section-title">Аналитика</div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Проекты по категориям</h3>
+      <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Запуски по месяцам (фев–мар 2026)</h3>
+      <div class="chart-container">
+        <canvas id="timelineChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters-section">
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Все (42)</button>
+    <button class="filter-btn" data-filter="saas">SaaS / Продукты (4)</button>
+    <button class="filter-btn" data-filter="ai">AI Системы (7)</button>
+    <button class="filter-btn" data-filter="client">Клиентские (4)</button>
+    <button class="filter-btn" data-filter="research">Исследования (11)</button>
+    <button class="filter-btn" data-filter="content">Контент / Медиа (6)</button>
+    <button class="filter-btn" data-filter="career">Карьера / HR (6)</button>
+    <button class="filter-btn" data-filter="infra">Инфраструктура (4)</button>
+  </div>
+</section>
+
+<!-- PROJECTS GRID -->
+<section class="projects-section">
+  <div class="projects-grid" id="projectsGrid">
+
+    <!-- ════════════ SaaS / ПРОДУКТЫ ════════════ -->
+
+    <div class="project-card" data-cat="saas">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🎓</div>
+          <div>
+            <div class="card-name">СБОРКА</div>
+            <div class="card-subtitle">sborka.work</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Карьерный клуб для специалистов. Telegram-бот @Sborka_work_bot с CRM, вебинарный модуль, подкаст, блог с исследованиями, funnel analytics, MCP-сервер. React frontend + FastAPI + PostgreSQL.</div>
+      <div class="card-tags">
+        <span class="tag">React</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Telegram Bot</span>
+        <span class="tag">Vebinar</span>
+        <span class="tag">MCP</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>63</strong> пользователя</div>
+          <div class="card-stat-item"><strong>1360</strong> тестов</div>
+        </div>
+        <a href="https://sborka.work" target="_blank" class="card-link">sborka.work ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="saas">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">💼</div>
+          <div>
+            <div class="card-name">MCPHire</div>
+            <div class="card-subtitle">mcphire.com</div>
+          </div>
+        </div>
+        <span class="status-badge status-paused">В разработке</span>
+      </div>
+      <div class="card-desc">MCP-first job marketplace — биржа труда нового поколения. Реребрендинг из СБОРКА v2. React SPA с тёмной темой, terminal-логотип, mock-статистика. Отделён от СБОРКА в самостоятельный продукт.</div>
+      <div class="card-tags">
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">MCP</span>
+        <span class="tag">Job Board</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>3</strong> спринта</div>
+          <div class="card-stat-item"><strong>14</strong> файлов</div>
+        </div>
+        <a href="https://mcphire.com" target="_blank" class="card-link">mcphire.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="saas">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">💅</div>
+          <div>
+            <div class="card-name">Yuki</div>
+            <div class="card-subtitle">SMM для салонов красоты</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">SaaS для автоматизации SMM в бьюти-индустрии. Лендинг live, продуктовый план разработан, стратегия роста сформирована.</div>
+      <div class="card-tags">
+        <span class="tag">SaaS</span>
+        <span class="tag">Beauty</span>
+        <span class="tag">SMM</span>
+        <span class="tag">Лендинг</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>B2B</strong> SaaS</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/yuki-smm" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="saas">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">₿</div>
+          <div>
+            <div class="card-name">КРМКТЛ</div>
+            <div class="card-subtitle">Крипто Маркетологи</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Платформа крипто-маркетологов: каталог вендоров и инструментов, Telegram-бот для регистрации партнёров. 8+ вендоров, tier-система (free/paid), 177 тестов. Docker на RUVDS.</div>
+      <div class="card-tags">
+        <span class="tag">Telegram Bot</span>
+        <span class="tag">Python</span>
+        <span class="tag">Crypto</span>
+        <span class="tag">B2B</span>
+        <span class="tag">Docker</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>8+</strong> вендоров</div>
+          <div class="card-stat-item"><strong>177</strong> тестов</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/cryptomarketologi-bot" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ AI СИСТЕМЫ ════════════ -->
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤖</div>
+          <div>
+            <div class="card-name">Zinin Corp (AI Corporation)</div>
+            <div class="card-subtitle">zinin-corporation</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Мультиагентная система: 6 AI-агентов (CrewAI), аналитический дашборд для 13 SMM-платформ, контент-календарь (192 записи), автопостинг. Структурные логи JSON, retry backoff, вкладки трендов.</div>
+      <div class="card-tags">
+        <span class="tag">CrewAI</span>
+        <span class="tag">Python</span>
+        <span class="tag">6 Agents</span>
+        <span class="tag">Analytics</span>
+        <span class="tag">13 platforms</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>25+</strong> спринтов</div>
+          <div class="card-stat-item"><strong>13</strong> платформ</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/zinin-corporation" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🏹</div>
+          <div>
+            <div class="card-name">Saudi Hunter</div>
+            <div class="card-subtitle">Autonomous AI Job Hunter</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Автономный AI-агент для поиска работы в Саудовской Аравии. Парсит вакансии (JobSpy, RemoteOK), LLM-скоринг (Groq + OpenRouter), авторанжирование, 277 вакансий в базе. SQLite, Docker, RUVDS.</div>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Groq</span>
+        <span class="tag">OpenRouter</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Docker</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>277</strong> вакансий</div>
+          <div class="card-stat-item"><strong>73</strong> теста</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/saudi-hunter" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">💬</div>
+          <div>
+            <div class="card-name">TG Auto-Responder</div>
+            <div class="card-subtitle">DM auto-pilot для @timzinin</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Автоответчик на входящие DM в Telegram. Классификатор сообщений (phatic / DRAFT / ESCALATE), MiniMax M2.5 primary + Groq fallback. Консервативная логика. Работает 24/7 на Contabo.</div>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">MiniMax M2.5</span>
+        <span class="tag">Groq</span>
+        <span class="tag">Telethon</span>
+        <span class="tag">Systemd</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>78</strong> тестов</div>
+          <div class="card-stat-item"><strong>Contabo</strong> deploy</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/tg-autoresponder" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🏭</div>
+          <div>
+            <div class="card-name">Content Factory</div>
+            <div class="card-subtitle">Автогенерация контента</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Система автоматической генерации контента. MiniMax M2.5 как основной LLM. 8-экспертный аудит, 4 спринта, 16 задач. Avg качество 99.6 по DR#2. Опубликует на 13+ платформ.</div>
+      <div class="card-tags">
+        <span class="tag">MiniMax M2.5</span>
+        <span class="tag">Python</span>
+        <span class="tag">Auto-publish</span>
+        <span class="tag">13 platforms</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>4</strong> спринта</div>
+          <div class="card-stat-item"><strong>16</strong> задач</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/content-factory" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🗃️</div>
+          <div>
+            <div class="card-name">Content Bank</div>
+            <div class="card-subtitle">Хранилище контент-идей</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Скилл /bank для хранения и обработки контент-идей. Генерирует деривативы для 13 платформ, фото Тима prioritized. Дашборд на RUVDS, JSON-хранилище. Первая идея: SMM Research Hub (92 score).</div>
+      <div class="card-tags">
+        <span class="tag">Claude Skill</span>
+        <span class="tag">JSON storage</span>
+        <span class="tag">RUVDS</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>/bank</strong> skill</div>
+          <div class="card-stat-item"><strong>192</strong> записей</div>
+        </div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">RUVDS /opt/content-bank/</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">👩‍💻</div>
+          <div>
+            <div class="card-name">Лиза — AI Blogger</div>
+            <div class="card-subtitle">AI-блогер Лиза Соловьёва</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Полностью AI-сгенерированный блогер. Публикует на 5 платформах: Threads, LinkedIn, Telegram, Instagram, VK. Уникальный голос, авторский стиль, автопостинг через Content Factory.</div>
+      <div class="card-tags">
+        <span class="tag">AI Avatar</span>
+        <span class="tag">5 platforms</span>
+        <span class="tag">Auto-publish</span>
+        <span class="tag">SMM</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>5</strong> платформ</div>
+        </div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">AI Creator</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤖</div>
+          <div>
+            <div class="card-name">Auto-Publisher</div>
+            <div class="card-subtitle">Мультиплатформенный постинг</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Система автоматической публикации на 14+ платформах: LinkedIn, Threads, Telegram, VK, Instagram, Bluesky, Mastodon, Dev.to, Hashnode, YouTube, OK.ru, VC.ru, Medium, Дзен. API-интеграции.</div>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">14+ APIs</span>
+        <span class="tag">OAuth</span>
+        <span class="tag">RUVDS</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>14+</strong> платформ</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/auto-publisher" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ КЛИЕНТСКИЕ ПРОЕКТЫ ════════════ -->
+
+    <div class="project-card" data-cat="client">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🚛</div>
+          <div>
+            <div class="card-name">Marshall AI Tech</div>
+            <div class="card-subtitle">marshall.timzinin.com</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">AI Диспетчер для логистики (клиент: Nicolas Bobroff, 500+ партнёров). Полный SDD (7 спринтов, 11 документов, 92 задачи). Bot API Listener + AI Parser + Alert Engine + демо-режим. 40/40 тестов. FastAPI + PostgreSQL.</div>
+      <div class="card-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Bot API</span>
+        <span class="tag">MiniMax</span>
+        <span class="tag">SDD</span>
+        <span class="tag">MTProto</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>40</strong> тестов</div>
+          <div class="card-stat-item"><strong>7</strong> спринтов SDD</div>
+        </div>
+        <a href="https://marshall.timzinin.com" target="_blank" class="card-link">marshall.timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="client">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🔮</div>
+          <div>
+            <div class="card-name">Marshall Teletype</div>
+            <div class="card-subtitle">Рекомендация Teletype для Маршала</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Полная HTML-рекомендация по внедрению Teletype.app для команды Маршал AI Tech. Анализ 15 каналов, CRM-интеграции, телефония Sipuni, прайсинг, онбординг 3 дня. Стильный интерактивный сайт с анимациями.</div>
+      <div class="card-tags">
+        <span class="tag">Consulting</span>
+        <span class="tag">Teletype</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>Виктория</strong> Фимина</div>
+        </div>
+        <a href="https://timzinin.com/marshall-teletype/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="client">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">💅</div>
+          <div>
+            <div class="card-name">Frozen Nail</div>
+            <div class="card-subtitle">TG Bot + Mini App</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">Telegram Bot и Mini App для школы подологии Екатерины Басковой FROZEN.NAIL. Запись на курсы, оплата, уведомления. Docker на RUVDS.</div>
+      <div class="card-tags">
+        <span class="tag">Telegram Bot</span>
+        <span class="tag">Mini App</span>
+        <span class="tag">Python</span>
+        <span class="tag">RUVDS</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>Екатерина</strong> Баскова</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/frozen-nail" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="client">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📊</div>
+          <div>
+            <div class="card-name">Stas AI Crypto Consultation</div>
+            <div class="card-subtitle">AI-стек для крипто-маркетолога</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Исследование и презентация AI-стека для крипто-маркетолога Стаса. Обзор инструментов, рабочих процессов, рекомендации по автоматизации маркетинга.</div>
+      <div class="card-tags">
+        <span class="tag">Consulting</span>
+        <span class="tag">Crypto</span>
+        <span class="tag">AI Tools</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/stas-ai-crypto/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ ИССЛЕДОВАНИЯ ════════════ -->
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📋</div>
+          <div>
+            <div class="card-name">SMM Research Hub</div>
+            <div class="card-subtitle">29 аудитов платформ</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Complete</span>
+      </div>
+      <div class="card-desc">Полный аудит 29 SMM-платформ для СБОРКА. Source of truth по контент-стратегии. Для каждой платформы: алгоритмы, форматы, тактики, рекомендации Personal Brand vs СБОРКА. Единая навигация, MD + HTML.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">SMM</span>
+        <span class="tag">29 platforms</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>29</strong> аудитов</div>
+        </div>
+        <a href="https://timzinin.com/smm-research-hub/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🔍</div>
+          <div>
+            <div class="card-name">Job Search Research</div>
+            <div class="card-subtitle">Instagram 2026</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">Исследование поиска работы через Instagram в русскоязычном рынке 2026. Опубликовано на 14 платформах (LinkedIn, Threads, VC.ru, Дзен и др.). Интегрировано в блог СБОРКА.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">Instagram</span>
+        <span class="tag">Job Search</span>
+        <span class="tag">Published</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>14</strong> платформ</div>
+        </div>
+        <a href="https://timzinin.com/job-search-research/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📰</div>
+          <div>
+            <div class="card-name">Media Layoffs Infographic</div>
+            <div class="card-subtitle">Q4 2025 — Q1 2026</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">Интерактивная инфографика: увольнения в медиа, влияние AI на контент, дезинформация. Q4 2025 — Q1 2026. GitHub Pages, Chart.js визуализация.</div>
+      <div class="card-tags">
+        <span class="tag">Infographic</span>
+        <span class="tag">Media</span>
+        <span class="tag">AI Impact</span>
+        <span class="tag">Chart.js</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/media-layoffs-infographic/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤝</div>
+          <div>
+            <div class="card-name">СБОРКА Matching Research</div>
+            <div class="card-subtitle">Matching Engine Strategy</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Complete</span>
+      </div>
+      <div class="card-desc">Стратегическое исследование для СБОРКА: рынок matching, архитектура, конкуренты, стратегия роста. Полный GitHub Pages сайт с навигацией.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">Product</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/sborka-matching-research/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🎭</div>
+          <div>
+            <div class="card-name">AI Bloggers Research</div>
+            <div class="card-subtitle">Исследование AI блогеров</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Complete</span>
+      </div>
+      <div class="card-desc">Исследование рынка AI-блогеров: форматы, монетизация, платформы, аудитория. База для стратегии Лизы Соловьёвой.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">AI Bloggers</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/ai-bloggers-research/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">✉️</div>
+          <div>
+            <div class="card-name">Dear Satya</div>
+            <div class="card-subtitle">Открытое письмо</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">Открытое письмо Сатье Наделле (Microsoft) от Alex Vic, подкреплённое реальными пользовательскими данными. Публичный сайт с полноценным дизайном.</div>
+      <div class="card-tags">
+        <span class="tag">Opinion</span>
+        <span class="tag">Microsoft</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/dear-satya/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🗺️</div>
+          <div>
+            <div class="card-name">Demographic Insights</div>
+            <div class="card-subtitle">Make Networking Great Again</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">Dashboard демографических инсайтов для нетворкинга. Визуализация данных, GitHub Pages.</div>
+      <div class="card-tags">
+        <span class="tag">Dashboard</span>
+        <span class="tag">Demographics</span>
+        <span class="tag">Networking</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/demographic-insights/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🎪</div>
+          <div>
+            <div class="card-name">СБОРКА Expert Panel</div>
+            <div class="card-subtitle">MCP-first Strategy</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">«Make Hiring Great Again» — экспертная панель СБОРКА по MCP-first стратегии найма. Полный сайт-презентация.</div>
+      <div class="card-tags">
+        <span class="tag">MCP</span>
+        <span class="tag">Hiring</span>
+        <span class="tag">Strategy</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/sborka-panel/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🕵️</div>
+          <div>
+            <div class="card-name">OpenWebUI Research</div>
+            <div class="card-subtitle">Open WebUI + OVH Cloud</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Complete</span>
+      </div>
+      <div class="card-desc">Глубокое исследование Open WebUI + OVH Cloud для AI Video Factory. Архитектура, стоимость, деплой, сравнение с альтернативами.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">Open WebUI</span>
+        <span class="tag">Cloud</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/openwebui-research/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🇨🇳</div>
+          <div>
+            <div class="card-name">A7A5 China Brief</div>
+            <div class="card-subtitle">Аналитический брифинг</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Аналитический брифинг по теме A7A5 / Китай. Публичный сайт на GitHub Pages.</div>
+      <div class="card-tags">
+        <span class="tag">Research</span>
+        <span class="tag">China</span>
+        <span class="tag">Brief</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/a7a5-china-brief/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="research">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🥽</div>
+          <div>
+            <div class="card-name">XREAL Buying Guide</div>
+            <div class="card-subtitle">AR-очки</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Published</span>
+      </div>
+      <div class="card-desc">Гайд по покупке AR-очков XREAL. Сравнение моделей, советы, публичный сайт.</div>
+      <div class="card-tags">
+        <span class="tag">Guide</span>
+        <span class="tag">AR</span>
+        <span class="tag">XREAL</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/xreal-buying-guide/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ КОНТЕНТ / МЕДИА ════════════ -->
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🌍</div>
+          <div>
+            <div class="card-name">WorldScope</div>
+            <div class="card-subtitle">scope.timzinin.com</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">Real-time world map SPA с 5 слоями данных: самолёты (OpenSky), корабли (AISStream), землетрясения (USGS), МКС, веб-камеры (Windy). React + MapLibre + deck.gl + Express API. 10 языков интерфейса.</div>
+      <div class="card-tags">
+        <span class="tag">React</span>
+        <span class="tag">MapLibre</span>
+        <span class="tag">deck.gl</span>
+        <span class="tag">Real-time</span>
+        <span class="tag">Express</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>5</strong> data layers</div>
+          <div class="card-stat-item"><strong>10</strong> языков</div>
+        </div>
+        <a href="https://scope.timzinin.com" target="_blank" class="card-link">scope.timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🎙️</div>
+          <div>
+            <div class="card-name">СБОРКА Podcast</div>
+            <div class="card-subtitle">Mave / Яндекс Музыка / Spotify</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Подкаст карьерного клуба СБОРКА. Дистрибуция: Mave, Яндекс Музыка, Spotify, Apple Podcasts, Deezer. ElevenLabs TTS, автоматический деплой.</div>
+      <div class="card-tags">
+        <span class="tag">Podcast</span>
+        <span class="tag">ElevenLabs</span>
+        <span class="tag">Mave</span>
+        <span class="tag">Distribution</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>5</strong> платформ</div>
+        </div>
+        <a href="https://github.com/TimmyZinin/sborka-podcast" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🖼️</div>
+          <div>
+            <div class="card-name">Claude Infographics</div>
+            <div class="card-subtitle">HTML инфографики от Claude</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Коллекция красивых HTML-страниц: инфографики, мануалы, гайды — сгенерированные и оформленные Claude. GitHub Pages.</div>
+      <div class="card-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">Infographic</span>
+        <span class="tag">Visual</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/claude-infographics/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📢</div>
+          <div>
+            <div class="card-name">СБОРКА Presentations</div>
+            <div class="card-subtitle">Презентации клуба</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Набор презентационных материалов СБОРКА: для вебинаров, партнёров, инвесторов. GitHub Pages.</div>
+      <div class="card-tags">
+        <span class="tag">Presentations</span>
+        <span class="tag">СБОРКА</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/sborka-presentations/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🌴</div>
+          <div>
+            <div class="card-name">Botanica Bootcamp</div>
+            <div class="card-subtitle">One-Day AI Experience, Каш</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Сайт однодневного AI-интенсива в Каше, Турция. Программа, регистрация, описание. Публичный GitHub Pages сайт.</div>
+      <div class="card-tags">
+        <span class="tag">Event</span>
+        <span class="tag">AI</span>
+        <span class="tag">Turkey</span>
+        <span class="tag">Education</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/botanica-bootcamp/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="content">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🌾</div>
+          <div>
+            <div class="card-name">Каш Ферма Чефтлик</div>
+            <div class="card-subtitle">cash-ferma-cheftlik</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Complete</span>
+      </div>
+      <div class="card-desc">Веб-сайт / лендинг для фермерского проекта в Каше, Турция. GitHub Pages.</div>
+      <div class="card-tags">
+        <span class="tag">Landing</span>
+        <span class="tag">Turkey</span>
+        <span class="tag">Farm</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/cash-ferma-cheftlik/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ КАРЬЕРА / HR ════════════ -->
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🧰</div>
+          <div>
+            <div class="card-name">СБОРКА Career MCP</div>
+            <div class="card-subtitle">MCP сервер карьерных данных</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">MCP-сервер для интеграции карьерных данных в AI-ассистенты: зарплаты, рынок труда, ревью резюме, подготовка к интервью. Работает на RUVDS.</div>
+      <div class="card-tags">
+        <span class="tag">MCP</span>
+        <span class="tag">Career</span>
+        <span class="tag">Python</span>
+        <span class="tag">RUVDS</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://github.com/TimmyZinin/sborka-career-mcp" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤖</div>
+          <div>
+            <div class="card-name">СБОРКА Career Agent</div>
+            <div class="card-subtitle">AI Career Scout</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">AI карьерный скаут для СБОРКА: универсальный промпт + архитектура агента. Ищет вакансии, анализирует рынок, готовит рекомендации.</div>
+      <div class="card-tags">
+        <span class="tag">AI Agent</span>
+        <span class="tag">Career</span>
+        <span class="tag">Prompt</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/sborka-career-agent/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🎯</div>
+          <div>
+            <div class="card-name">Egor Career Agent</div>
+            <div class="card-subtitle">Tech Co-Founder Scout</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Специализированный AI карьерный агент для технических со-фаундеров. Персонализированный промпт для Егора Бонина, стратегия поиска.</div>
+      <div class="card-tags">
+        <span class="tag">AI Agent</span>
+        <span class="tag">Career</span>
+        <span class="tag">Tech</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timzinin.com/egor-career-agent/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">💼</div>
+          <div>
+            <div class="card-name">Tim Consulting</div>
+            <div class="card-subtitle">AI Marketing Consultant</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">Персональный сайт AI маркетинг-консультанта Тима Зинина. HR-стратегические сессии, портфолио, контакты. timmyzinin.github.io</div>
+      <div class="card-tags">
+        <span class="tag">Personal Site</span>
+        <span class="tag">Consulting</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://timmyzinin.github.io" target="_blank" class="card-link">timmyzinin.github.io ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤝</div>
+          <div>
+            <div class="card-name">СБОРКА LinkedIn Outreach</div>
+            <div class="card-subtitle">Автоматизация найма</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Система автоматизированного LinkedIn outreach для привлечения участников СБОРКА. Скрипты, шаблоны, трекинг.</div>
+      <div class="card-tags">
+        <span class="tag">LinkedIn</span>
+        <span class="tag">Outreach</span>
+        <span class="tag">Automation</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <a href="https://github.com/TimmyZinin/sborka-linkedin-outreach" target="_blank" class="card-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="career">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📑</div>
+          <div>
+            <div class="card-name">Meeting Preps</div>
+            <div class="card-subtitle">Михаил, Егор, Роман Пов</div>
+          </div>
+        </div>
+        <span class="status-badge status-done">Delivered</span>
+      </div>
+      <div class="card-desc">Персонализированные материалы для встреч: mikhail-prep, egor-prep, meeting-prep-romanpov. Анализ собеседника, вопросы, стратегия. GitHub Pages сайты.</div>
+      <div class="card-tags">
+        <span class="tag">Meeting Prep</span>
+        <span class="tag">Consulting</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>3</strong> сайта</div>
+        </div>
+        <a href="https://timzinin.com/mikhail-prep/" target="_blank" class="card-link">timzinin.com ↗</a>
+      </div>
+    </div>
+
+    <!-- ════════════ ИНФРАСТРУКТУРА ════════════ -->
+
+    <div class="project-card" data-cat="infra">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🖥️</div>
+          <div>
+            <div class="card-name">RUVDS Infrastructure</div>
+            <div class="card-subtitle">88.218.248.114</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Выделенный VPS RUVDS: Docker Compose, nginx reverse proxy, fail2ban, UFW, Uptime Kuma. Security Score B+ после аудита (SEC-1..SEC-5). 4 открытых порта. Все сервисы за nginx.</div>
+      <div class="card-tags">
+        <span class="tag">Docker</span>
+        <span class="tag">nginx</span>
+        <span class="tag">fail2ban</span>
+        <span class="tag">Security B+</span>
+        <span class="tag">RUVDS</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>10+</strong> сервисов</div>
+          <div class="card-stat-item"><strong>B+</strong> security</div>
+        </div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">88.218.248.114</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="infra">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">📊</div>
+          <div>
+            <div class="card-name">Zinin Corp Dashboards</div>
+            <div class="card-subtitle">Единая система дашбордов</div>
+          </div>
+        </div>
+        <span class="status-badge status-live">Live</span>
+      </div>
+      <div class="card-desc">Набор из 9 дашбордов на RUVDS: Content, Analytics, Funnel, Bank, Tasks, Uptime Kuma, CRM. Единая дизайн-система zinin-corp.css (Unbounded + Onest, dark purple). Nginx auth.</div>
+      <div class="card-tags">
+        <span class="tag">Dashboard</span>
+        <span class="tag">Chart.js</span>
+        <span class="tag">nginx auth</span>
+        <span class="tag">Design System</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>9</strong> дашбордов</div>
+        </div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">RUVDS /opt/ai-corp-dashboards/</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="infra">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">🤖</div>
+          <div>
+            <div class="card-name">Claude Agents System</div>
+            <div class="card-subtitle">30 специализированных агентов</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Экосистема из 30 специализированных Claude-агентов + 15+ скиллов (/mm, /bank, /verify, /spawn, /deploy-project, /funnel и др.). Paperclip для координации. MCP серверы: Telegram, Firecrawl, Memory.</div>
+      <div class="card-tags">
+        <span class="tag">Claude</span>
+        <span class="tag">30 Agents</span>
+        <span class="tag">MCP</span>
+        <span class="tag">Paperclip</span>
+        <span class="tag">Automation</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats">
+          <div class="card-stat-item"><strong>30</strong> агентов</div>
+          <div class="card-stat-item"><strong>15+</strong> скиллов</div>
+        </div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">~/.claude/agents/</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="infra">
+      <div class="card-top">
+        <div class="card-icon-title">
+          <div class="card-icon">⚡</div>
+          <div>
+            <div class="card-name">Contabo VPS</div>
+            <div class="card-subtitle">161.97.155.94</div>
+          </div>
+        </div>
+        <span class="status-badge status-active">Active</span>
+      </div>
+      <div class="card-desc">Второй VPS на Contabo для TG Auto-Responder. Systemd сервис, Python, постоянно активен. Отдельный от RUVDS — для персональных инструментов Тима.</div>
+      <div class="card-tags">
+        <span class="tag">Contabo</span>
+        <span class="tag">Systemd</span>
+        <span class="tag">TG Bot</span>
+      </div>
+      <div class="card-meta">
+        <div class="card-stats"></div>
+        <span style="font-size:11px;color:var(--zc-text-muted)">161.97.155.94</span>
+      </div>
+    </div>
+
+  </div><!-- /projects-grid -->
+</section>
+
+<footer>
+  <p>Zinin Corp · <a href="https://timzinin.com" target="_blank">timzinin.com</a> · Все проекты Тима Зинина за 2025–2026</p>
+</footer>
+
+<script>
+/* ═══ FILTERS ═══ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.project-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+/* ═══ CHARTS ═══ */
+const chartDefaults = {
+  color: '#999999',
+  font: { family: 'Onest, sans-serif', size: 11 }
+};
+Chart.defaults.color = chartDefaults.color;
+Chart.defaults.font = chartDefaults.font;
+
+// Category chart
+const catCtx = document.getElementById('categoryChart').getContext('2d');
+new Chart(catCtx, {
+  type: 'bar',
+  data: {
+    labels: ['SaaS', 'AI Системы', 'Клиентские', 'Исследования', 'Контент', 'Карьера', 'Инфра'],
+    datasets: [{
+      label: 'Проектов',
+      data: [4, 7, 4, 11, 6, 6, 4],
+      backgroundColor: [
+        'rgba(108,92,231,0.7)',
+        'rgba(16,185,129,0.7)',
+        'rgba(245,158,11,0.7)',
+        'rgba(59,130,246,0.7)',
+        'rgba(236,72,153,0.7)',
+        'rgba(99,102,241,0.7)',
+        'rgba(107,114,128,0.7)',
+      ],
+      borderRadius: 6,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#141414',
+        borderColor: '#2a2a2a',
+        borderWidth: 1,
+        titleColor: '#ffffff',
+        bodyColor: '#999999',
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#1a1a1a' },
+        ticks: { color: '#666' }
+      },
+      y: {
+        grid: { color: '#1a1a1a' },
+        ticks: { color: '#666', stepSize: 2 },
+        beginAtZero: true
+      }
+    }
+  }
+});
+
+// Timeline chart
+const tlCtx = document.getElementById('timelineChart').getContext('2d');
+new Chart(tlCtx, {
+  type: 'line',
+  data: {
+    labels: ['13 фев', '17 фев', '20 фев', '23 фев', '25 фев', '28 фев', '3 мар', '5 мар', '6 мар', '7 мар', '8 мар', '9 мар', '10 мар'],
+    datasets: [
+      {
+        label: 'Запуски / деплои',
+        data: [1, 1, 3, 3, 2, 1, 1, 2, 5, 8, 2, 4, 3],
+        borderColor: 'rgba(108,92,231,0.8)',
+        backgroundColor: 'rgba(108,92,231,0.1)',
+        borderWidth: 2,
+        pointRadius: 3,
+        pointBackgroundColor: 'rgba(108,92,231,1)',
+        fill: true,
+        tension: 0.4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#141414',
+        borderColor: '#2a2a2a',
+        borderWidth: 1,
+        titleColor: '#ffffff',
+        bodyColor: '#999999',
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#1a1a1a' },
+        ticks: { color: '#666', maxRotation: 45 }
+      },
+      y: {
+        grid: { color: '#1a1a1a' },
+        ticks: { color: '#666', stepSize: 2 },
+        beginAtZero: true
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
